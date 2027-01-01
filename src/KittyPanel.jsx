@@ -1,5 +1,6 @@
 import generateCat from './CatGenerationService'
 import CatLayers from './CatRenderService'
+import { getAssetUrl } from './AssetPathUtils'
 import React from 'react'
 
 class KittyPanel extends React.Component {
@@ -18,7 +19,7 @@ class KittyPanel extends React.Component {
   render() {
     return (
       <div>
-        <img src="src/assets/HIGHLIGHTS.png" style={{ width: '100%', display: 'block' }} />
+        <img src={getAssetUrl('./assets/HIGHLIGHTS.png')} style={{ width: '100%', display: 'block' }} />
         <CatImage myCat = {this.state.myCat} />
         <button type="button" onClick={this.handleReset}>
           Generate new cat

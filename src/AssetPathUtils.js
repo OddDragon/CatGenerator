@@ -1,4 +1,22 @@
-const assetPaths = Object.keys(import.meta.glob('./assets/**/*'))
+const assetUrls = import.meta.glob('./assets/**/*', {
+  eager: true,
+  query: '?url',
+  import: 'default'
+})
+const assetPaths = Object.keys(assetUrls)
+
+export function getAssetUrl(assetPath) {
+  const normalizedPath = assetPath
+    .replace(/\\/g, '/')
+    .replace(/^\.\/+/, '')
+  const assetUrl = assetUrls[`./${normalizedPath}`]
+
+  if (typeof assetUrl !== 'string') {
+    throw new Error(`No asset found at "${assetPath}".`)
+  }
+
+  return assetUrl
+}
 
 export function chooseRandomAssetEntry(directory, type = 'any') {
   const normalizedDirectory = directory
