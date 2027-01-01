@@ -1,0 +1,264 @@
+import React from 'react'
+
+class CatLayers extends React.Component {
+  constructor(props) {
+    super(props);
+  }
+
+  render() {
+    return (
+      <div>
+        <img src="src\assets\BACKSPLASH.png" style={{position: 'absolute', inset: 0, width: '100%', filter: `hue-rotate(${this.props.myCat.highlightColor}deg)`, opacity: .5}} />
+        <CatCoat coat = {this.props.myCat.coat} />
+				<CatSilver1 silver = {this.props.myCat.silver} />
+				<CatAgouti myCat = {this.props.myCat} />
+				<CatDilute myCat = {this.props.myCat} />
+				<CatSilver2 myCat = {this.props.myCat} />
+				<CatColorpoint myCat = {this.props.myCat} />
+				{!this.props.myCat.agouti.has && <img src={`src/assets/solid/blush.png`} style={{position: 'absolute', inset: 0, width: '100%'}} />}
+				<CatWhite white = {this.props.myCat.white} />
+
+				<CatSkin skin = {this.props.myCat.skin} />
+				<CatEyes eyes = {this.props.myCat.eyes} />
+
+				<img src="src\assets\LINES.png" style={{position: 'absolute', inset: 0, width: '100%'}} />
+				<CatReflection reflection = {this.props.myCat.eyes.reflection} />
+				<img src="src/assets/HIGHLIGHTS.png" style={{position: 'absolute', inset: 0, width: '100%', filter: `hue-rotate(${this.props.myCat.highlightColor}deg)`, opacity: .7}} />
+				<CatWhiskers whiskers = {this.props.myCat.whiskers} />
+      </div>
+    )
+  }
+}
+
+class CatCoat extends React.Component {
+  render() {
+    return (
+			<div>
+      	<img src={`src/assets/coat/${this.props.coat.base}/base.png`} 
+					style={{position: 'absolute', inset: 0, width: '100%'}} />
+			  <img src={`src/assets/coat/${this.props.coat.base}/tintYellow.png`} 
+					style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.coat.tintYellow/100}} />
+				<img src={`src/assets/coat/${this.props.coat.base}/tintRed.png`} 
+					style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.coat.tintRed/100}} />
+				<img src={`src/assets/coat/${this.props.coat.base}/tintPale.png`} 
+					style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.coat.tintPale/100}} />
+			</div>
+    )
+  }
+}
+
+class CatSilver1 extends React.Component {
+  render() {
+		if (!this.props.silver.has) return null
+    return (
+			<div>
+				<img src={`src/assets/silver/base.png`}
+					style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.silver.tintWhite/100}} />
+				<img src={`src/assets/silver/pattern/${this.props.silver.pattern}.png`}
+					style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.silver.patternOpacity/100}} />
+			</div>
+		)
+  }
+}
+
+class CatAgouti extends React.Component {
+  render() {
+		const agouti = this.props.myCat.agouti
+		return (
+			<div>
+				{/* render countershading */}
+				<img src={`src/assets/countershading/back/${agouti.countershading.back.type}.png`}
+					style = {{
+						position: 'absolute', 
+						inset: 0, 
+						width: '100%', 
+						mixBlendMode: 'overlay',
+						opacity: agouti.countershading.back.tint/200
+						}} />
+
+				<img src={`src/assets/countershading/belly/${agouti.countershading.belly.type}.png`}
+					style = {{
+						position: 'absolute', 
+						inset: 0, 
+						width: '100%', 
+						mixBlendMode: 'overlay',
+						opacity: agouti.countershading.belly.tint/200
+						}} />
+
+				<img src={`src/assets/countershading/belly/${agouti.countershading.belly.type}.png`}
+					style = {{
+						position: 'absolute', 
+						inset: 0, 
+						width: '100%', 
+						mixBlendMode: 'screen',
+						opacity: agouti.countershading.belly.tintPale/100
+						}} />
+
+			<img src={`src/assets/countershading/face/${agouti.countershading.face.type}.png`}
+					style={{position: 'absolute', inset: 0, width: '100%'}} />
+
+				{/* render stripes */}
+				<img src={`src/assets/agouti/${agouti.pattern}/${agouti.band}.png`}
+					style={{position: 'absolute', inset: 0, width: '100%', filter: `hue-rotate(${agouti.hueShift}deg`}} />
+				{ /*	solid on top */
+					!agouti.has && !this.props.myCat.silver.has && (
+						<img src={`src/assets/solid/black/base.png`}
+							style={{position: 'absolute', inset: 0, width: '100%', filter: `hue-rotate(-${agouti.hueShift}deg`}} />
+					)
+				}
+				{
+					!agouti.has && this.props.myCat.silver.has && (
+						<img src={`src/assets/silver/smokePattern/${this.props.myCat.silver.smokePattern}.png`}
+							style={{position: 'absolute', inset: 0, width: '100%', filter: `hue-rotate(-${agouti.hueShift}deg`}} />
+					)
+				}
+			</div>
+		)
+  }
+}
+
+class CatSilver2 extends React.Component {
+  render() {
+		const silver = this.props.myCat.silver
+		if (!silver.has) return null
+    return (
+			<div>
+				<img src={`src/assets/silver/monochrome.png`}
+					style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'color', opacity: silver.tintMonochrome/100}} />
+			</div>
+		)
+  }
+}
+
+class CatColorpoint extends React.Component {
+  render() {
+		const colorpoint = this.props.myCat.colorpoint
+		console.log(colorpoint)
+		if (!colorpoint.has) return null
+    return (
+			<div>
+				{!this.props.myCat.agouti.has &&
+					<img src={`src/assets/colorpoint/saturationSolid.png`} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'saturation', opacity: .7}} />
+				}
+				<img src={`src/assets/colorpoint/monochrome.png`}
+					style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'color', opacity: colorpoint.tintMonochrome/100 - !this.props.myCat.agouti.has*.5}} />
+				<img src={`src/assets/colorpoint/lighten.png`}
+					style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'screen', opacity: colorpoint.tintLighten/100 - this.props.myCat.dilute.has*.5}} />
+				<img src={`src/assets/colorpoint/outerBloom/${colorpoint.outerBloomPattern}.png`}
+					style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode: 'screen', opacity: colorpoint.outerBloomSaturation/100}} />
+				<img src={`src/assets/colorpoint/innerBloom/${colorpoint.innerBloomPattern}.png`}
+					style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'normal', opacity: colorpoint.innerBloomSaturation/100}} />
+				<img src={`src/assets/colorpoint/overlay/${colorpoint.overlayPattern}.png`}
+					style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'overlay', opacity: colorpoint.overlaySaturation/100}} />
+				<img src={`src/assets/colorpoint/colorburn/${colorpoint.colorburnPattern}.png`}
+					style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'color-burn', opacity: colorpoint.colorburnSaturation/100}} />
+			</div>
+		)
+  }
+}
+
+class CatDilute extends React.Component {
+  render() {
+		console.log(this.props)
+		const dilute = this.props.myCat.dilute
+    if (!dilute.has) return null
+    return (
+      <div>
+        <img src={`src/assets/dilute/monochrome.png`} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'color', opacity: dilute.tintMonochrome/100}} />
+				<img src={`src/assets/dilute/tintBlue.png`} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'overlay', opacity: dilute.tintBlue/100 * !this.props.myCat.agouti.has*2}} />
+				<img src={`src/assets/dilute/tintPale.png`} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'screen', opacity: (dilute.tintPale/100 + !this.props.myCat.agouti.has*.25)}} />
+				{this.props.myCat.agouti.has &&
+					<>
+						<img src={`src/assets/dilute/belly/${dilute.bellyType}.png`} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'overlay', opacity: dilute.bellyRufousing/200}} />
+						<img src={`src/assets/dilute/belly/${dilute.bellyType}.png`} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'screen', opacity: dilute.bellySaturation/200}} />
+					</>
+				}
+      </div>
+    )
+  }
+}
+
+class CatWhite extends React.Component {
+  render() {
+		const { shapes } = this.props.white
+
+    return (
+			<div>
+				{Object.entries(shapes).flatMap(([level, levelShapes]) =>
+					levelShapes.map((shape, index) => (
+						<img
+							key={`${level}-${shape}-${index}`}
+							src={`src/assets/white/${level}/${shape}`}
+							style={{position: 'absolute', inset: 0, width: '100%'}}
+						/>
+					))
+				)}
+			</div>
+		)
+  }
+}
+
+class CatSkin extends React.Component {
+  render() {
+    return (
+			<div>
+				<img src={`src/assets/skin/${this.props.skin.base}.png`} style={{position: 'absolute', inset: 0, width: '100%'}} />
+				<img src={`src/assets/skin/tintGrey.png`} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'color', opacity: this.props.skin.tintGrey/100}} />
+				{this.props.skin.base === 'base' && <img src={`src/assets/skin/tintPink.png`} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'overlay', opacity: this.props.skin.tintPink/100}} /> }
+			</div>
+		)
+	}
+}
+
+class CatEyes extends React.Component {
+  render() {
+		return (
+		<div>
+			<img src={'src/assets/eyes/base.png'}
+				style={{position: 'absolute', inset: 0, width: '100%'}} />
+			<img src={`src/assets/eyes/tintGreen.png`} 
+					style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.tintGreen/100}} />
+			<img src={`src/assets/eyes/tintCopper.png`} 
+				style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.tintCopper/100}} />
+
+			<img src={`src/assets/eyeshine/shadow.png`}
+				style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'difference', opacity: this.props.eyes.shadowDepth/100}} />
+			<img src={`src/assets/eyeshine/glow.png`}
+				style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'overlay', opacity: this.props.eyes.glowDepth/100}} />
+			{this.props.eyes.blue && (
+				<>
+				<img src={`src/assets/eyes/blueHue.png`}
+					style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'color',	opacity: this.props.eyes.blueSaturation/100}} />
+				<img src={`src/assets/eyes/tintPale.png`}
+					style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.blueTintPale/100}} />
+				</>
+			)}
+			
+			<img src={`src/assets/eyeshine/pupil/base.png`}
+				style={{position: 'absolute', inset: 0, width: '100%'}} />
+			<img src={`src/assets/eyeshine/pupil/tintBlue.png`}
+				style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.pupilTintBlue/100}} />
+			<img src={`src/assets/eyeshine/pupil/tintRed.png`}
+				style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.pupilTintRed/100}} />
+			<img src={`src/assets/eyeshine/pupil/glintTintPurple.png`}
+				style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.pupilGlintTintPurple/100}} />
+			<img src={`src/assets/eyeshine/pupil/glintTintYellow.png`}
+				style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.pupilGlintTintYellow/100}} />
+		</div>
+    )
+  }
+}
+
+class CatReflection extends React.Component {
+  render() {
+    return <img src={`src/assets/eyeshine/reflection/${this.props.reflection}.png`} style={{position: 'absolute', inset: 0, width: '100%'}} />
+  }
+}
+
+class CatWhiskers extends React.Component {
+  render() {
+    return <img src={`src/assets/whiskers/${this.props.whiskers}.png`} style={{position: 'absolute', inset: 0, width: '100%'}} />
+  }
+}
+
+export default CatLayers;
