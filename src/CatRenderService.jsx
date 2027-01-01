@@ -16,7 +16,8 @@ class CatLayers extends React.Component {
 				<CatDilute myCat = {this.props.myCat} />
 				<CatSilver2 myCat = {this.props.myCat} />
 				<CatColorpoint myCat = {this.props.myCat} />
-				{!this.props.myCat.agouti.has && <img src={getAssetUrl('./assets/solid/blush.png')} style={{position: 'absolute', inset: 0, width: '100%'}} />}
+				<CatRed myCat = {this.props.myCat} />
+				{!this.props.myCat.agouti.has && !this.props.myCat.red.has && <img src={getAssetUrl('./assets/solid/blush.png')} style={{position: 'absolute', inset: 0, width: '100%'}} />}
 				<CatWhite white = {this.props.myCat.white} />
 
 				<CatSkin skin = {this.props.myCat.skin} />
@@ -102,13 +103,13 @@ class CatAgouti extends React.Component {
 				<img src={getAssetUrl(`./assets/agouti/${agouti.pattern}/${agouti.band}.png`)}
 					style={{position: 'absolute', inset: 0, width: '100%', filter: `hue-rotate(${agouti.hueShift}deg`}} />
 				{ /*	solid on top */
-					!agouti.has && !this.props.myCat.silver.has && (
+					!agouti.has && !this.props.myCat.silver.has && !this.props.myCat.red.has && (
 						<img src={getAssetUrl('./assets/solid/black/base.png')}
 							style={{position: 'absolute', inset: 0, width: '100%', filter: `hue-rotate(-${agouti.hueShift}deg`}} />
 					)
 				}
 				{
-					!agouti.has && this.props.myCat.silver.has && (
+					!agouti.has && this.props.myCat.silver.has && !this.props.myCat.red.has && (
 						<img src={getAssetUrl(`./assets/silver/smokePattern/${this.props.myCat.silver.smokePattern}.png`)}
 							style={{position: 'absolute', inset: 0, width: '100%', filter: `hue-rotate(-${agouti.hueShift}deg`}} />
 					)
@@ -175,6 +176,23 @@ class CatDilute extends React.Component {
 					</>
 				}
       </div>
+    )
+  }
+}
+
+class CatRed extends React.Component {
+  render() {
+    const red = this.props.myCat.red
+    if (!red.has) return null
+    return (
+      <div>
+				<img src={getAssetUrl('./assets/red/full/redScreen.png')} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'screen', opacity: .85}} />
+        <img src={getAssetUrl('./assets/red/full/tintRed.png')} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'overlay', opacity: red.tintRed/100}} />
+      	<img src={getAssetUrl('./assets/red/full/tintMuted.png')} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'color', opacity: red.tintMuted/100}} />
+				{(this.props.myCat.colorpoint.has || this.props.myCat.dilute.has) &&
+				<img src={getAssetUrl('./assets/red/full/overlayColorRestriction.png')} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'overlay', opacity: .3}} />
+				}
+			</div>
     )
   }
 }

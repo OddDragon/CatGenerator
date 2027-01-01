@@ -18,10 +18,11 @@ function generateCat() {
     : []
   const hasColorpoint = 100 * Math.random() < 7
   const hasDilute = 100 * Math.random() < 17
-  const hasSilver = 100 * Math.random() < 7
+  const hasRed = 100 * Math.random() < 30
+  const hasSilver = 100 * Math.random() < 3
   const hasAgouti = 100 * Math.random() < 75
   const hasBlueEyes = chooseHasBlueEyes(whiteLevel, hasColorpoint)
-  const skinBase = chooseSkinBase(whiteLevel, hasAgouti, hasDilute)
+  const skinBase = chooseSkinBase(whiteLevel, hasAgouti, hasDilute, hasRed)
 
   const newCat = {
     "coat": {
@@ -86,6 +87,11 @@ function generateCat() {
         .replace(/\.[^.]+$/, ''),
       "bellySaturation": normalDistribution(50, 50),
       "bellyRufousing": normalDistribution(50, 50)
+    },
+    "red": {
+      "has": hasRed,
+      "tintRed": normalDistribution(30, 15),
+      "tintMuted": normalDistribution(30, 10)
     },
     "white": {
       "level": whiteLevel,
@@ -161,8 +167,8 @@ function chooseHasBlueEyes(level, colorpoint) {
   return false
 }
 
-function chooseSkinBase(whiteLevel, hasAgouti, hasDilute) {
-  if (whiteLevel === 'high' || whiteLevel === 'medium') return 'baseWhite'
+function chooseSkinBase(whiteLevel, hasAgouti, hasDilute, hasRed) {
+  if (whiteLevel === 'high' || whiteLevel === 'medium' || hasRed) return 'baseWhite'
   if (!hasAgouti) {
     if (!hasDilute) {
       return 'baseBlack'
