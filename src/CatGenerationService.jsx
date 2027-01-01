@@ -91,7 +91,7 @@ function generateCat() {
     "red": {
       "has": hasRed,
       "tintRed": normalDistribution(30, 15),
-      "tintMuted": normalDistribution(30, 10)
+      "tintMuted": normalDistribution(40, 20)
     },
     "white": {
       "level": whiteLevel,

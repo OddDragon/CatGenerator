@@ -21,7 +21,7 @@ class CatLayers extends React.Component {
 				<CatWhite white = {this.props.myCat.white} />
 
 				<CatSkin skin = {this.props.myCat.skin} />
-				<CatEyes eyes = {this.props.myCat.eyes} />
+				<CatEyes myCat = {this.props.myCat} />
 
 				<img src={getAssetUrl('./assets/LINES.png')} style={{position: 'absolute', inset: 0, width: '100%'}} />
 				<CatReflection reflection = {this.props.myCat.eyes.reflection} />
@@ -231,38 +231,42 @@ class CatSkin extends React.Component {
 
 class CatEyes extends React.Component {
   render() {
+		const { eyes, red } = this.props.myCat
 		return (
 		<div>
 			<img src={getAssetUrl('./assets/eyes/base.png')}
 				style={{position: 'absolute', inset: 0, width: '100%'}} />
 			<img src={getAssetUrl('./assets/eyes/tintGreen.png')}
-					style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.tintGreen/100}} />
+					style={{position: 'absolute', inset: 0, width: '100%', opacity: eyes.tintGreen/100 + red.has*.5}} />
 			<img src={getAssetUrl('./assets/eyes/tintCopper.png')}
-				style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.tintCopper/100}} />
+				style={{position: 'absolute', inset: 0, width: '100%', opacity: eyes.tintCopper/100}} />
+				<img src={getAssetUrl('./assets/eyes/tintPale.png')}
+					style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode: 'color', opacity: eyes.blueTintPale/50 + red.has*.3}} />
+
 
 			<img src={getAssetUrl('./assets/eyeshine/shadow.png')}
-				style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'difference', opacity: this.props.eyes.shadowDepth/100}} />
+				style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'difference', opacity: eyes.shadowDepth/100}} />
 			<img src={getAssetUrl('./assets/eyeshine/glow.png')}
-				style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'overlay', opacity: this.props.eyes.glowDepth/100}} />
-			{this.props.eyes.blue && (
+				style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'overlay', opacity: eyes.glowDepth/100}} />
+			{eyes.blue && (
 				<>
 				<img src={getAssetUrl('./assets/eyes/blueHue.png')}
-					style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'color',	opacity: this.props.eyes.blueSaturation/100}} />
+					style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'color',	opacity: eyes.blueSaturation/100}} />
 				<img src={getAssetUrl('./assets/eyes/tintPale.png')}
-					style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.blueTintPale/100}} />
+					style={{position: 'absolute', inset: 0, width: '100%', opacity: eyes.blueTintPale/100}} />
 				</>
 			)}
 			
 			<img src={getAssetUrl('./assets/eyeshine/pupil/base.png')}
 				style={{position: 'absolute', inset: 0, width: '100%'}} />
 			<img src={getAssetUrl('./assets/eyeshine/pupil/tintBlue.png')}
-				style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.pupilTintBlue/100}} />
+				style={{position: 'absolute', inset: 0, width: '100%', opacity: eyes.pupilTintBlue/100}} />
 			<img src={getAssetUrl('./assets/eyeshine/pupil/tintRed.png')}
-				style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.pupilTintRed/100}} />
+				style={{position: 'absolute', inset: 0, width: '100%', opacity: eyes.pupilTintRed/100}} />
 			<img src={getAssetUrl('./assets/eyeshine/pupil/glintTintPurple.png')}
-				style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.pupilGlintTintPurple/100}} />
+				style={{position: 'absolute', inset: 0, width: '100%', opacity: eyes.pupilGlintTintPurple/100}} />
 			<img src={getAssetUrl('./assets/eyeshine/pupil/glintTintYellow.png')}
-				style={{position: 'absolute', inset: 0, width: '100%', opacity: this.props.eyes.pupilGlintTintYellow/100}} />
+				style={{position: 'absolute', inset: 0, width: '100%', opacity: eyes.pupilGlintTintYellow/100}} />
 		</div>
     )
   }
