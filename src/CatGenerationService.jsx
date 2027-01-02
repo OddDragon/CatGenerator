@@ -19,10 +19,12 @@ function generateCat() {
   const hasColorpoint = 100 * Math.random() < 7
   const hasDilute = 100 * Math.random() < 17
   const hasRed = 100 * Math.random() < 30
+  const redType = hasRed ? (100*Math.random() < 40 ? 'tortie' : 'full') : 'none'
+  const tortiePattern = chooseRandomAssetEntry(`./assets/red/tortie/${whiteLevel}/redScreen`, 'file').name
   const hasSilver = 100 * Math.random() < 3
   const hasAgouti = 100 * Math.random() < 75
   const hasBlueEyes = chooseHasBlueEyes(whiteLevel, hasColorpoint)
-  const skinBase = chooseSkinBase(whiteLevel, hasAgouti, hasDilute, hasRed)
+  const skinBase = chooseSkinBase(whiteLevel, hasAgouti, hasDilute, redType)
 
   const newCat = {
     "coat": {
@@ -90,6 +92,8 @@ function generateCat() {
     },
     "red": {
       "has": hasRed,
+      "type": redType,
+      "tortiePattern": tortiePattern,
       "tintRed": normalDistribution(30, 15),
       "tintMuted": normalDistribution(40, 20)
     },
@@ -167,8 +171,8 @@ function chooseHasBlueEyes(level, colorpoint) {
   return false
 }
 
-function chooseSkinBase(whiteLevel, hasAgouti, hasDilute, hasRed) {
-  if (whiteLevel === 'high' || whiteLevel === 'medium' || hasRed) return 'baseWhite'
+function chooseSkinBase(whiteLevel, hasAgouti, hasDilute, redType) {
+  if (whiteLevel === 'high' || whiteLevel === 'medium' || redType === 'full') return 'baseWhite'
   if (!hasAgouti) {
     if (!hasDilute) {
       return 'baseBlack'

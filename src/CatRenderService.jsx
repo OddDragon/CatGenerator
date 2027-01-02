@@ -108,6 +108,18 @@ class CatAgouti extends React.Component {
 							style={{position: 'absolute', inset: 0, width: '100%', filter: `hue-rotate(-${agouti.hueShift}deg`}} />
 					)
 				}
+				{/* tortoiseshell */
+					!agouti.has && this.props.myCat.red.type === 'tortie' && !this.props.myCat.silver.has && (
+						<img src={getAssetUrl(`./assets/solid/black/tortie/${this.props.myCat.white.level}/${this.props.myCat.red.tortiePattern}`)}
+							style={{position: 'absolute', inset: 0, width: '100%'}} />
+					)
+				}
+				{/* smoke tortie */
+					!agouti.has && this.props.myCat.red.type === 'tortie' && this.props.myCat.silver.has && (
+						<img src={getAssetUrl(`./assets/silver/smokePattern/tortie/low/${this.props.myCat.red.tortiePattern}`)}
+							style={{position: 'absolute', inset: 0, width: '100%'}} />
+					)
+				}
 				{
 					!agouti.has && this.props.myCat.silver.has && !this.props.myCat.red.has && (
 						<img src={getAssetUrl(`./assets/silver/smokePattern/${this.props.myCat.silver.smokePattern}.png`)}
@@ -140,7 +152,7 @@ class CatColorpoint extends React.Component {
     return (
 			<div>
 				{!this.props.myCat.agouti.has &&
-					<img src={getAssetUrl('./assets/colorpoint/saturationSolid.png')} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'saturation', opacity: .7}} />
+					<img src={getAssetUrl('./assets/colorpoint/saturationSolid.png')} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'saturation', opacity: .9}} />
 				}
 				<img src={getAssetUrl('./assets/colorpoint/monochrome.png')}
 					style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'color', opacity: colorpoint.tintMonochrome/100 - !this.props.myCat.agouti.has*.5}} />
@@ -184,13 +196,16 @@ class CatRed extends React.Component {
   render() {
     const red = this.props.myCat.red
     if (!red.has) return null
+		const path = (red.type === 'tortie') ? `./assets/red/tortie/${this.props.myCat.white.level}` : './assets/red/full'
+		const fileDest = (red.type === 'tortie') ? `/${red.tortiePattern}` : '.png'
+		console.log(red)
     return (
       <div>
-				<img src={getAssetUrl('./assets/red/full/redScreen.png')} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'screen', opacity: .85}} />
-        <img src={getAssetUrl('./assets/red/full/tintRed.png')} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'overlay', opacity: red.tintRed/100}} />
-      	<img src={getAssetUrl('./assets/red/full/tintMuted.png')} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'color', opacity: red.tintMuted/100}} />
+				<img src={getAssetUrl(`${path}/redScreen${fileDest}`)} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'screen', opacity: .85}} />
+        <img src={getAssetUrl(`${path}/tintRed${fileDest}`)} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'overlay', opacity: red.tintRed/100}} />
+      	<img src={getAssetUrl(`${path}/tintMuted${fileDest}`)} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'color', opacity: red.tintMuted/100}} />
 				{(this.props.myCat.colorpoint.has || this.props.myCat.dilute.has) &&
-				<img src={getAssetUrl('./assets/red/full/overlayColorRestriction.png')} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'overlay', opacity: .3}} />
+				<img src={getAssetUrl(`${path}/overlayColorRestriction${fileDest}`)} style={{position: 'absolute', inset: 0, width: '100%', mixBlendMode:'overlay', opacity: .3}} />
 				}
 			</div>
     )
